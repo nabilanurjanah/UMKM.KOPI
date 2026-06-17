@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pembayaran - Kopi Nusantara</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">☕ KOPI NUSANTARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="bayar.html">Bayar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container" style="max-width: 600px;">
+            <div class="card shadow border-0 p-4">
+                <div class="card-body">
+                    <h2 class="fw-bold text-center mb-4">Portal Pemesanan & Pembayaran</h2>
+                    
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Lengkap Pembeli</label>
+                            <input type="text" class="form-control" id="buyerName" required placeholder="Masukkan nama Anda">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Pilih Produk</label>
+                            <select class="form-select" id="productType" onchange="hitungTotal()">
+                                <option value="0" disabled selected>-- Pilih Varian Kopi --</option>
+                                <option value="95000">Arabika Gayo Premium - Rp 95.000</option>
+                                <option value="75000">Robusta Temanggung - Rp 75.000</option>
+                                <option value="85000">Signature House Blend - Rp 85.000</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Jumlah (Packs)</label>
+                            <input type="number" class="form-control" id="quantity" value="1" min="1" oninput="hitungTotal()">
+                        </div>
+
+                        <div class="p-3 bg-light rounded mb-4">
+                            <span class="text-muted d-block">Total Pembayaran:</span>
+                            <h3 class="fw-bold text-success mb-0" id="totalPrice">Rp 0</h3>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 fw-bold py-2 shadow-sm">Kirim Nota Pembelian</button>
+                    </form>
+
+                    <div id="alertSuccess" class="alert alert-success mt-4 d-none" role="alert">
+                        <strong>Pesanan Terkirim!</strong> Simulasi transaksi berhasil. Terima kasih telah mendukung produk UMKM kami.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto border-top border-warning border-3">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Kopi Nusantara. All Rights Reserved.</p>
+            <small class="text-muted">Proyek UAS TIK - Pengembangan Front-End UMKM</small>
+        </div>
+    </footer>
+
+    <script>
+        function hitungTotal() {
+            const harga = parseInt(document.getElementById('productType').value) || 0;
+            const jumlah = parseInt(document.getElementById('quantity').value) || 1;
+            const total = harga * jumlah;
+            
+            document.getElementById('totalPrice').innerText = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('buyerName').value;
+            const product = document.getElementById('productType').value;
+
+            if(product === "0" || name.trim() === "") {
+                alert("Mohon lengkapi data pemesanan!");
+                return;
+            }
+
+            document.getElementById('alertSuccess').classList.remove('d-none');
+            this.reset();
+            document.getElementById('totalPrice').innerText = 'Rp 0';
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

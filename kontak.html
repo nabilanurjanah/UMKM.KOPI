@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Kopi Nusantara</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">☕ KOPI NUSANTARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="bayar.html">Bayar</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="fw-bold text-center mb-5">Hubungi Kedai & Roastery Kami</h2>
+            
+            <div class="row g-5">
+                <div class="col-md-5">
+                    <div class="bg-light p-4 rounded shadow-sm h-100">
+                        <h4 class="fw-bold mb-4">Informasi Kontak</h4>
+                        <p class="mb-2"><strong>📍 Roastery:</strong> Jl. Rasa Kenangan No. 12, Bandung, Jawa Barat</p>
+                        <p class="mb-2"><strong>📞 WhatsApp:</strong> 0812-3456-7890</p>
+                        <p class="mb-2"><strong>📧 Email Business:</strong> halo@kopinusantara.id</p>
+                        <hr>
+                        <h5 class="fw-bold mb-3">Layanan CS Pelanggan:</h5>
+                        <p class="text-muted mb-1">Setiap Hari: 09.00 - 21.00 WIB</p>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+                    <form id="contactForm" class="p-4 border rounded shadow-sm bg-white">
+                        <div class="mb-3">
+                            <label class="form-label">Alamat Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required placeholder="name@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subjek Pertanyaan</label>
+                            <input type="text" class="form-control" id="contactSubject" required placeholder="Kemitraan / Keluhan / Saran">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Pesan Anda</label>
+                            <textarea class="form-control" rows="4" id="contactMessage" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark px-4 fw-bold shadow-sm">Kirim Pesan</button>
+                    </form>
+                    <div id="msgAlert" class="alert alert-success mt-3 d-none">Pesan Anda telah berhasil disimulasikan terkirim ke admin!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto border-top border-warning border-3">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Kopi Nusantara. All Rights Reserved.</p>
+            <small class="text-muted">Proyek UAS TIK - Pengembangan Front-End UMKM</small>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('msgAlert').classList.remove('d-none');
+            this.reset();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
